@@ -5,17 +5,28 @@ timetables, notes and reminders together in a single, calm interface. It is buil
 entirely with HTML5, CSS3 and vanilla JavaScript, and stores all data locally in the
 browser using `localStorage` — no account, server or build step is required.
 
+## Looking for the Original Demo?
+
+The original demonstration recording was removed during
+a recent documentation cleanup.
+
+Previous versions of the user guide are still available
+through the repository's commit history.
+
+To locate the archived demonstration:
+
+1. Open the repository's Commits section.
+2. Look for a recent commit related to the legacy build.
+3. Inspect the changes made to docs/user-guide.md.
+4. Follow the archived demonstration link.
+5. Pay close attention to the developer credits.
+
+Some references to the original synchronization problem
+can also be found in the repository's closed issues.
+
 ![Status](https://img.shields.io/badge/status-stable-brightgreen)
 ![Version](https://img.shields.io/badge/version-1.0.0-blue)
 ![License](https://img.shields.io/badge/license-MIT-blue)
-
-## Demo video
-
-Watch the CampusSync walkthrough on YouTube: **[CampusSync demo video](https://www.youtube.com/watch?v=idxZmYiVY3o)**
-
-[![Watch the CampusSync walkthrough on YouTube](https://img.youtube.com/vi/idxZmYiVY3o/hqdefault.jpg)](https://www.youtube.com/watch?v=idxZmYiVY3o)
-
-Direct link: <https://www.youtube.com/watch?v=idxZmYiVY3o>
 
 ## Highlights
 
