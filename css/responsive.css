@@ -2,3 +2,56 @@
    CampusSync — Responsive rules
    Breakpoint-specific overrides are grouped here.
    ========================================================================== */
+
+/* Tablet and smaller desktops: collapse the sidebar into an off-canvas drawer */
+@media (max-width: 960px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sidebar-close {
+    display: inline-flex;
+  }
+
+  .main-column {
+    margin-left: 0;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .topbar {
+    padding: 0 20px;
+  }
+
+  .main-content {
+    padding: 24px 20px 44px;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    padding: 0 14px;
+  }
+
+  .main-content {
+    padding: 20px 14px 40px;
+  }
+
+  .topbar-date {
+    display: none;
+  }
+
+  .toast-container {
+    right: 14px;
+    bottom: 14px;
+    left: 14px;
+    max-width: none;
+  }
+}
