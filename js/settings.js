@@ -276,7 +276,10 @@
       return;
     }
 
-    CampusSync.Storage.clear();
+    if (!CampusSync.Storage.clear()) {
+      CampusSync.showToast('Unable to reset sample data. Your browser storage may be unavailable.', 'error');
+      return;
+    }
     CampusSync.Storage.seedIfEmpty();
 
     if (typeof CampusSync.applyProfile === 'function') {
@@ -292,7 +295,11 @@
         try {
           mod.render();
         } catch (err) {
-          console.error('CampusSync: failed to refresh "' + id + '" after reset.', err);
+          if (typeof CampusSync.reportUnexpectedError === 'function') {
+            CampusSync.reportUnexpectedError('failed to refresh "' + id + '" after reset', err);
+          } else {
+            console.error('CampusSync: failed to refresh "' + id + '" after reset.', err);
+          }
         }
       }
     });

@@ -405,7 +405,7 @@
       try {
         mod.render();
       } catch (err) {
-        console.error('CampusSync: failed to render "' + viewId + '".', err);
+        reportUnexpectedError('failed to render "' + viewId + '"', err);
       }
     }
 
@@ -430,6 +430,39 @@
     }
 
     return true;
+  }
+
+  var lastErrorToast = 0;
+
+  function reportUnexpectedError(context, err) {
+    console.error('CampusSync: ' + context, err);
+    var now = Date.now();
+    if (now - lastErrorToast < 4000) {
+      return;
+    }
+    lastErrorToast = now;
+    showToast('Something went wrong. Please try again or refresh the page.', 'error');
+  }
+
+  function checkStorageAvailability() {
+    if (!CampusSync.Storage || typeof CampusSync.Storage.isAvailable !== 'function') {
+      return;
+    }
+    if (CampusSync.Storage.isAvailable()) {
+      return;
+    }
+
+    var main = document.getElementById('main-content');
+    if (!main) {
+      return;
+    }
+
+    var banner = document.createElement('div');
+    banner.className = 'alert-banner';
+    banner.setAttribute('role', 'alert');
+    banner.textContent =
+      'Local storage is unavailable in this browser. CampusSync cannot save changes until browser storage is enabled.';
+    main.insertBefore(banner, main.firstChild);
   }
 
   function applyProfile() {
@@ -468,6 +501,14 @@
 
   function init() {
     cacheElements();
+    checkStorageAvailability();
+
+    window.addEventListener('error', function (event) {
+      reportUnexpectedError('unexpected error', event.error || event.message);
+    });
+    window.addEventListener('unhandledrejection', function (event) {
+      reportUnexpectedError('unhandled promise rejection', event.reason);
+    });
 
     if (CampusSync.Storage && typeof CampusSync.Storage.seedIfEmpty === 'function') {
       CampusSync.Storage.seedIfEmpty();
@@ -556,7 +597,7 @@
         try {
           mod.init();
         } catch (err) {
-          console.error('CampusSync: failed to initialise "' + id + '".', err);
+          reportUnexpectedError('failed to initialise "' + id + '"', err);
         }
       }
     });
@@ -575,6 +616,7 @@
   CampusSync.getPreferences = getPreferences;
   CampusSync.savePreferences = savePreferences;
   CampusSync.collectSearchResults = collectSearchResults;
+  CampusSync.reportUnexpectedError = reportUnexpectedError;
 
   document.addEventListener('DOMContentLoaded', init);
 })();

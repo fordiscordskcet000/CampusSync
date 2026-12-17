@@ -81,6 +81,17 @@
         console.warn('CampusSync: unable to clear local storage.', err);
         return false;
       }
+    },
+
+    isAvailable: function () {
+      try {
+        var probe = PREFIX + '__probe__';
+        window.localStorage.setItem(probe, '1');
+        window.localStorage.removeItem(probe);
+        return true;
+      } catch (err) {
+        return false;
+      }
     }
   };
 
