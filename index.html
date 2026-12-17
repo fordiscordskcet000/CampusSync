@@ -65,6 +65,15 @@
               <span>Attendance</span>
             </button>
           </li>
+          <li>
+            <button class="nav-link" type="button" data-view="timetable">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                <path d="M3 10h18M8 3v4M16 3v4"></path>
+              </svg>
+              <span>Timetable</span>
+            </button>
+          </li>
         </ul>
       </nav>
 
@@ -297,6 +306,68 @@
             </section>
           </div>
         </section>
+
+        <section id="view-timetable" class="view" data-view="timetable" aria-labelledby="timetable-title" hidden>
+          <header class="page-header">
+            <div>
+              <p class="eyebrow">Schedule</p>
+              <h1 id="timetable-title">Weekly timetable</h1>
+              <p class="page-subtitle">Plan your week by day, time slot, course and room.</p>
+            </div>
+          </header>
+
+          <div class="module-grid">
+            <section class="card panel" aria-labelledby="timetable-form-title">
+              <h2 id="timetable-form-title">Add class slot</h2>
+              <form id="timetable-form" class="form" novalidate>
+                <div class="form-field">
+                  <label for="timetable-day">Day</label>
+                  <select id="timetable-day" name="day">
+                    <option value="Monday">Monday</option>
+                    <option value="Tuesday">Tuesday</option>
+                    <option value="Wednesday">Wednesday</option>
+                    <option value="Thursday">Thursday</option>
+                    <option value="Friday">Friday</option>
+                    <option value="Saturday">Saturday</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="timetable-start">Start time</label>
+                    <input id="timetable-start" name="start" type="time" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="timetable-end">End time</label>
+                    <input id="timetable-end" name="end" type="time" required>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="timetable-course">Course</label>
+                  <input id="timetable-course" name="course" type="text" placeholder="e.g. Operating Systems" maxlength="60" required>
+                </div>
+                <div class="form-field">
+                  <label for="timetable-room">Room (optional)</label>
+                  <input id="timetable-room" name="room" type="text" placeholder="e.g. Block A · 204" maxlength="30">
+                </div>
+                <p class="form-error" id="timetable-error" role="alert" hidden></p>
+                <div class="form-actions">
+                  <button class="btn btn-primary" type="submit">Add to timetable</button>
+                  <button class="btn btn-secondary" type="reset">Clear</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="card panel" aria-labelledby="timetable-grid-title">
+              <div class="panel-header">
+                <h2 id="timetable-grid-title">Your week</h2>
+                <span class="count-chip" id="timetable-count">0 classes</span>
+              </div>
+              <div class="timetable-scroll">
+                <div id="timetable-grid"></div>
+              </div>
+            </section>
+          </div>
+        </section>
       </main>
     </div>
   </div>
@@ -312,5 +383,6 @@
   <script src="js/dashboard.js"></script>
   <script src="js/assignments.js"></script>
   <script src="js/attendance.js"></script>
+  <script src="js/timetable.js"></script>
 </body>
 </html>
