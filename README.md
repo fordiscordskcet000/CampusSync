@@ -5,8 +5,8 @@ timetables, notes and reminders together in a single, calm interface. It is buil
 entirely with HTML5, CSS3 and vanilla JavaScript, and stores all data locally in the
 browser using `localStorage` — no account, server or build step is required.
 
-![Status](https://img.shields.io/badge/status-active-brightgreen)
-![Version](https://img.shields.io/badge/version-0.1.0-blue)
+![Status](https://img.shields.io/badge/status-stable-brightgreen)
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 ## Highlights
@@ -23,6 +23,8 @@ browser using `localStorage` — no account, server or build step is required.
   and send a test reminder to confirm your choices.
 - **Settings** — manage your student profile, appearance, theme and sample
   workspace data.
+- **About** — release details, the current student profile, an included-features
+  checklist and privacy notes.
 - **Search** — jump straight to assignments, notes, classes and courses from the
   top bar.
 - **Light and dark themes** — switch appearance at any time; the choice is saved.

@@ -104,6 +104,15 @@
               <span>Settings</span>
             </button>
           </li>
+          <li>
+            <button class="nav-link" type="button" data-view="about">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 11v5M12 7.5h.01"></path>
+              </svg>
+              <span>About</span>
+            </button>
+          </li>
         </ul>
       </nav>
 
@@ -657,6 +666,70 @@
               <div class="form-actions">
                 <button class="btn btn-secondary" type="button" id="reset-sample-data">Reset sample data</button>
               </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="view-about" class="view" data-view="about" aria-labelledby="about-title" hidden>
+          <header class="page-header">
+            <div>
+              <p class="eyebrow">Information</p>
+              <h1 id="about-title">About</h1>
+              <p class="page-subtitle">CampusSync brings your student workspace together in one local-first app.</p>
+            </div>
+          </header>
+
+          <div class="about-grid">
+            <section class="card panel about-hero" aria-labelledby="about-app-title">
+              <div class="about-brand">
+                <div class="brand-mark about-mark" aria-hidden="true">CS</div>
+                <div>
+                  <h2 id="about-app-title">CampusSync</h2>
+                  <p class="about-version">Version <span id="about-version">1.0.0</span></p>
+                </div>
+              </div>
+              <p>CampusSync is a student productivity workspace for tracking assignments, attendance, timetables and notes. It runs entirely in your browser and stores every record locally.</p>
+              <ul class="about-facts">
+                <li><span>Release</span><strong>1.0.0 — Stable</strong></li>
+                <li><span>Technology</span><strong>HTML5 · CSS3 · Vanilla JavaScript</strong></li>
+                <li><span>Storage</span><strong>Browser localStorage</strong></li>
+                <li><span>License</span><strong>MIT</strong></li>
+              </ul>
+            </section>
+
+            <section class="card panel" aria-labelledby="about-profile-title">
+              <h2 id="about-profile-title">Student profile</h2>
+              <dl class="profile-details">
+                <div><dt>Name</dt><dd id="about-profile-name">Asha Menon</dd></div>
+                <div><dt>Email</dt><dd id="about-profile-email">—</dd></div>
+                <div><dt>Programme</dt><dd id="about-profile-program">—</dd></div>
+                <div><dt>Semester</dt><dd id="about-profile-semester">—</dd></div>
+              </dl>
+              <div class="form-actions">
+                <button class="btn btn-secondary btn-sm" type="button" data-goto="settings">Edit profile in Settings</button>
+              </div>
+            </section>
+
+            <section class="card panel" aria-labelledby="about-features-title">
+              <h2 id="about-features-title">What is included</h2>
+              <ul class="check-list two-column">
+                <li>Daily dashboard overview</li>
+                <li>Assignment tracking and filters</li>
+                <li>Completion progress</li>
+                <li>Attendance planning calculator</li>
+                <li>Weekly timetable with conflict checks</li>
+                <li>Pinned notes and quick search</li>
+                <li>Notification preferences</li>
+                <li>Light and dark themes</li>
+                <li>Profile and data reset controls</li>
+                <li>Keyboard-friendly navigation</li>
+              </ul>
+            </section>
+
+            <section class="card panel about-wide" aria-labelledby="about-privacy-title">
+              <h2 id="about-privacy-title">Privacy and data</h2>
+              <p class="field-hint">CampusSync does not use analytics, accounts, tracking cookies or external servers. Everything you enter stays in this browser under the <code>campussync:</code> storage namespace.</p>
+              <p class="field-hint">Clearing site data in your browser removes the workspace. You can restore the sample records at any time from Settings.</p>
             </section>
           </div>
         </section>

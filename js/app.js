@@ -2,13 +2,20 @@
   'use strict';
 
   var CampusSync = (window.CampusSync = window.CampusSync || {});
-  CampusSync.VERSION = '0.1.0';
+  CampusSync.VERSION = '1.0.0';
   CampusSync.modules = CampusSync.modules || {};
   CampusSync.currentView = 'dashboard';
 
   var els = {};
   var VIEW_TITLES = {
-    dashboard: 'Dashboard'
+    dashboard: 'Dashboard',
+    assignments: 'Assignments',
+    attendance: 'Attendance',
+    timetable: 'Timetable',
+    notes: 'Notes',
+    notifications: 'Notifications',
+    settings: 'Settings',
+    about: 'About'
   };
 
   CampusSync.registerModule = function (id, module) {

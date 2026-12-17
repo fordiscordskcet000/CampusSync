@@ -311,6 +311,35 @@
   }
 
   /* ------------------------------------------------------------------------
+     About
+     ------------------------------------------------------------------------ */
+
+  function renderAbout() {
+    var profile = getProfile();
+    var versionEl = document.getElementById('about-version');
+    var nameEl = document.getElementById('about-profile-name');
+    var emailEl = document.getElementById('about-profile-email');
+    var programEl = document.getElementById('about-profile-program');
+    var semesterEl = document.getElementById('about-profile-semester');
+
+    if (versionEl) {
+      versionEl.textContent = CampusSync.VERSION || '1.0.0';
+    }
+    if (nameEl) {
+      nameEl.textContent = profile.name || '—';
+    }
+    if (emailEl) {
+      emailEl.textContent = profile.email || '—';
+    }
+    if (programEl) {
+      programEl.textContent = profile.program || '—';
+    }
+    if (semesterEl) {
+      semesterEl.textContent = profile.semester || '—';
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      Module registration
      ------------------------------------------------------------------------ */
 
@@ -373,5 +402,10 @@
   CampusSync.registerModule('settings', {
     init: init,
     render: renderSettings
+  });
+
+  CampusSync.registerModule('about', {
+    init: function () {},
+    render: renderAbout
   });
 })();

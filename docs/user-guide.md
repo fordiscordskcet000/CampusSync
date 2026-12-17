@@ -167,6 +167,13 @@ Choose **Reset sample data** to clear the current workspace and restore the
 original sample records for Asha Menon, including the default profile,
 preferences and light theme. You will be asked to confirm first.
 
+## About
+
+The **About** page shows the current release version (1.0.0), a summary of the
+technology and license, the student profile currently in use, the list of
+included features and a short privacy statement. Use **Edit profile in
+Settings** to jump straight to the profile form.
+
 ## How data is stored
 
 CampusSync is fully client-side. Everything you enter is stored in your browser's

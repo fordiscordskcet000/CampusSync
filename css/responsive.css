@@ -56,8 +56,31 @@
 
 @media (max-width: 860px) {
   .dashboard-grid,
-  .settings-layout {
+  .settings-layout,
+  .about-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-hero,
+  .about-wide {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .check-list.two-column {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-facts li,
+  .profile-details div {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .about-facts strong,
+  .profile-details dd {
+    text-align: left;
   }
 }
 

@@ -5,15 +5,33 @@ All notable changes to CampusSync are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and
 the project uses semantic versioning.
 
-## [Unreleased]
+## [1.0.0] — 2026-12-17
+
+First stable release of CampusSync.
 
 ### Added
+- About page with release metadata, student profile summary, feature checklist,
+  privacy notes and a shortcut to profile settings.
 - Architecture documentation covering boot sequence, module contract, storage
   schema, theming, search and accessibility.
 
 ### Changed
-- Storage layer refactored with schema versioning, per-collection normalizers,
-  corrupt-record recovery, an in-memory fallback and cross-tab notifications.
+- Bumped application version to 1.0.0 in the application namespace, About page
+  and README badges.
+- Refined top-bar page titles for every module.
+- Finalised README, user guide, installation guide and changelog for release.
+
+### Fixed
+- Sample data reset now restores preferences, notification defaults and the
+  light theme alongside workspace records.
+
+## [0.9.0] — Storage refactor and error handling
+
+### Added
+- Schema versioning and per-collection normalizers in the storage layer.
+- Corrupt-record recovery, in-memory fallback when `localStorage` is blocked
+  and cross-tab change notifications.
+- Global error and unhandled-rejection reporting with a throttled error toast.
 
 ## [0.8.0] — Accessibility and mobile polish
 
