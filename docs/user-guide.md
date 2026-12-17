@@ -174,9 +174,6 @@ technology and license, the student profile currently in use, the list of
 included features and a short privacy statement. Use **Edit profile in
 Settings** to jump straight to the profile form.
 
-Use **Watch demo video on YouTube** on the About page to open the walkthrough at
-<https://www.youtube.com/watch?v=idxZmYiVY3o> in a new tab.
-
 ## How data is stored
 
 CampusSync is fully client-side. Everything you enter is stored in your browser's
@@ -199,3 +196,36 @@ network.
 | The theme changed unexpectedly | The theme control in Settings and the top bar share one saved preference. Use **Reset sample data** to return to the light theme. |
 | Reminder settings did not apply | Choose **Save preferences** in the Notifications panel before leaving the page. |
 | A banner says local storage is unavailable | Your browser is blocking `localStorage` (for example private browsing or strict site settings). The app still works for the current session, but changes are lost when the tab closes. |
+
+## Legacy Build Documentation
+
+During the early stages of CampusSync development, an
+experimental build was created to evaluate synchronization
+and workspace restoration.
+
+Build Information
+
+- Build Version: 0.7.3
+- Build Codename: MIDNIGHT
+- Status: Discontinued
+
+### Archived Demonstration
+
+A demonstration of the original application is available
+at the following location:
+
+https://www.youtube.com/watch?v=idxZmYiVY3o
+
+### Developer Information
+
+The original developer's social media handle appears
+briefly in the demonstration recording at 00:24.
+
+The developer maintained a collection of workspace
+photographs on Instagram.
+
+One of those photographs contains a handwritten reference
+to a legacy synchronization issue.
+
+The corresponding issue was later resolved and documented
+in the closed issues section of this repository.
