@@ -132,10 +132,53 @@
     els.overlay = document.getElementById('sidebar-overlay');
     els.menuToggle = document.getElementById('menu-toggle');
     els.sidebarClose = document.getElementById('sidebar-close');
+    els.themeToggle = document.getElementById('theme-toggle');
     els.navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link[data-view]'));
     els.views = Array.prototype.slice.call(document.querySelectorAll('.view[data-view]'));
     els.pageTitle = document.getElementById('page-title');
     els.topbarDate = document.getElementById('topbar-date');
+  }
+
+  /* ------------------------------------------------------------------------
+     Preferences and theme
+     ------------------------------------------------------------------------ */
+
+  function getPreferences() {
+    var prefs = {};
+    if (CampusSync.Storage && typeof CampusSync.Storage.get === 'function') {
+      prefs = CampusSync.Storage.get('preferences', {});
+    }
+    return prefs && typeof prefs === 'object' && !Array.isArray(prefs) ? prefs : {};
+  }
+
+  function savePreferences(patch) {
+    var prefs = getPreferences();
+    Object.keys(patch || {}).forEach(function (key) {
+      prefs[key] = patch[key];
+    });
+    if (CampusSync.Storage && typeof CampusSync.Storage.set === 'function') {
+      CampusSync.Storage.set('preferences', prefs);
+    }
+    return prefs;
+  }
+
+  function applyTheme(theme) {
+    var resolved = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', resolved);
+    CampusSync.theme = resolved;
+
+    if (els.themeToggle) {
+      var label = resolved === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+      els.themeToggle.setAttribute('aria-pressed', resolved === 'dark' ? 'true' : 'false');
+      els.themeToggle.setAttribute('aria-label', label);
+      els.themeToggle.setAttribute('title', label);
+    }
+  }
+
+  function toggleTheme() {
+    var next = CampusSync.theme === 'dark' ? 'light' : 'dark';
+    savePreferences({ theme: next });
+    applyTheme(next);
   }
 
   function setSidebarOpen(open) {
@@ -265,9 +308,14 @@
       CampusSync.Storage.seedIfEmpty();
     }
     applyProfile();
+    applyTheme(getPreferences().theme);
 
     if (els.topbarDate) {
       els.topbarDate.textContent = formatDate(todayISO(), { weekday: 'long', day: 'numeric', month: 'long' });
+    }
+
+    if (els.themeToggle) {
+      els.themeToggle.addEventListener('click', toggleTheme);
     }
 
     els.navLinks.forEach(function (link) {
@@ -322,6 +370,9 @@
   CampusSync.navigate = navigate;
   CampusSync.setSidebarOpen = setSidebarOpen;
   CampusSync.applyProfile = applyProfile;
+  CampusSync.applyTheme = applyTheme;
+  CampusSync.getPreferences = getPreferences;
+  CampusSync.savePreferences = savePreferences;
 
   document.addEventListener('DOMContentLoaded', init);
 })();
