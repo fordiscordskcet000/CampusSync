@@ -47,6 +47,15 @@
               <span>Dashboard</span>
             </button>
           </li>
+          <li>
+            <button class="nav-link" type="button" data-view="assignments">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="4" width="14" height="17" rx="2"></rect>
+                <path d="M9 4.5h6v2H9zM9 12l2 2 4-4"></path>
+              </svg>
+              <span>Assignments</span>
+            </button>
+          </li>
         </ul>
       </nav>
 
@@ -168,6 +177,59 @@
             </section>
           </div>
         </section>
+
+        <section id="view-assignments" class="view" data-view="assignments" aria-labelledby="assignments-title" hidden>
+          <header class="page-header">
+            <div>
+              <p class="eyebrow">Coursework</p>
+              <h1 id="assignments-title">Assignments</h1>
+              <p class="page-subtitle">Capture deadlines, set priorities and keep track of your coursework.</p>
+            </div>
+          </header>
+
+          <div class="module-grid">
+            <section class="card panel" aria-labelledby="assignment-form-title">
+              <h2 id="assignment-form-title">New assignment</h2>
+              <form id="assignment-form" class="form" novalidate>
+                <div class="form-field">
+                  <label for="assignment-title">Title</label>
+                  <input id="assignment-title" name="title" type="text" placeholder="e.g. Operating Systems Lab 4" maxlength="80" required>
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="assignment-course">Course</label>
+                    <input id="assignment-course" name="course" type="text" placeholder="e.g. Operating Systems" maxlength="50" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="assignment-due">Due date</label>
+                    <input id="assignment-due" name="dueDate" type="date" required>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="assignment-priority">Priority</label>
+                  <select id="assignment-priority" name="priority">
+                    <option value="high">High</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="low">Low</option>
+                  </select>
+                </div>
+                <p class="form-error" id="assignment-error" role="alert" hidden></p>
+                <div class="form-actions">
+                  <button class="btn btn-primary" type="submit">Add assignment</button>
+                  <button class="btn btn-secondary" type="reset">Clear</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="card panel" aria-labelledby="assignment-list-title">
+              <div class="panel-header">
+                <h2 id="assignment-list-title">Your assignments</h2>
+                <span class="count-chip" id="assignment-count">0 total</span>
+              </div>
+              <div id="assignment-list"></div>
+            </section>
+          </div>
+        </section>
       </main>
     </div>
   </div>
@@ -181,5 +243,6 @@
   <script src="js/app.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/dashboard.js"></script>
+  <script src="js/assignments.js"></script>
 </body>
 </html>
