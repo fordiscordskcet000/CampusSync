@@ -5,6 +5,16 @@ All notable changes to CampusSync are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and
 the project uses semantic versioning.
 
+## [Unreleased]
+
+### Added
+- CampusSync demo video link in the README, About page and user guide.
+- SVG favicon and browser theme-color metadata.
+- Offline and browser storage notes in the installation guide and user guide.
+
+### Changed
+- Added `.gitattributes` to keep line endings consistent.
+
 ## [1.0.0] — 2026-12-17
 
 First stable release of CampusSync.

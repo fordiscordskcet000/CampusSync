@@ -174,6 +174,9 @@ technology and license, the student profile currently in use, the list of
 included features and a short privacy statement. Use **Edit profile in
 Settings** to jump straight to the profile form.
 
+Use **Watch demo video on YouTube** on the About page to open the walkthrough at
+<https://www.youtube.com/watch?v=idxZmYiVY3o> in a new tab.
+
 ## How data is stored
 
 CampusSync is fully client-side. Everything you enter is stored in your browser's

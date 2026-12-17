@@ -9,6 +9,14 @@ browser using `localStorage` — no account, server or build step is required.
 ![Version](https://img.shields.io/badge/version-1.0.0-blue)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
+## Demo video
+
+Watch the CampusSync walkthrough on YouTube: **[CampusSync demo video](https://www.youtube.com/watch?v=idxZmYiVY3o)**
+
+[![Watch the CampusSync walkthrough on YouTube](https://img.youtube.com/vi/idxZmYiVY3o/hqdefault.jpg)](https://www.youtube.com/watch?v=idxZmYiVY3o)
+
+Direct link: <https://www.youtube.com/watch?v=idxZmYiVY3o>
+
 ## Highlights
 
 - **Dashboard** — a daily overview of pending work, upcoming deadlines, today's
