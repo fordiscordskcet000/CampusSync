@@ -94,7 +94,7 @@
               .map(function (entry) {
                 var safeCourse = CampusSync.escapeHTML(entry.course);
                 return (
-                  '<article class="slot-card">' +
+                  '<article class="slot-card" data-id="' + CampusSync.escapeHTML(entry.id) + '">' +
                   '<div class="slot-top">' +
                   '<span class="slot-time">' +
                   CampusSync.escapeHTML(CampusSync.formatTime(entry.start)) +

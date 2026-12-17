@@ -89,6 +89,31 @@ Use **Timetable** to map out your week from Monday to Saturday.
   return them to date order.
 - Use the bin icon to delete a note after confirming.
 
+## Search and filtering
+
+The top bar includes a **global search** box that searches across every module
+at once.
+
+- Type at least one character to search assignments (title and course), notes
+  (title, course and body), timetable slots (course, room and day) and
+  attendance courses.
+- Results are grouped by type and show a short description. Select a result to
+  jump straight to that module; the matching card is highlighted briefly and
+  scrolled into view.
+- Press **Enter** to open the first result, or **Escape** to close the results
+  panel.
+
+Inside **Assignments**, the filter bar above the list narrows the visible cards:
+
+- Use the **filter box** to match a title or course.
+- Choose a **status** (all, pending, completed) and a **priority** (all, high,
+  medium, low).
+- The progress bar and totals always reflect every assignment, while the list
+  shows only matching items. A summary line reports "Showing X of Y
+  assignments" whenever a filter is active.
+- Choose **Clear filters** to show everything again. Adding a new assignment
+  also clears the filters so the new item is visible immediately.
+
 ## Notifications
 
 **Notifications** lets you decide which reminders you want to see and how far

@@ -49,9 +49,30 @@
   }
 }
 
+@media (max-width: 760px) {
+  .global-search {
+    flex: 1 1 auto;
+  }
+
+  .search-results {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(340px, calc(100vw - 28px));
+  }
+}
+
 @media (max-width: 600px) {
   .topbar {
     padding: 0 14px;
+  }
+
+  .page-title {
+    display: none;
+  }
+
+  .global-search {
+    flex: 1;
   }
 
   .stat-grid {

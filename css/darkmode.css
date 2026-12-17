@@ -65,6 +65,7 @@ html[data-theme="dark"] .badge-course,
 html[data-theme="dark"] .time-chip,
 html[data-theme="dark"] .count-chip,
 html[data-theme="dark"] .slot-time,
+html[data-theme="dark"] .search-result-type,
 html[data-theme="dark"] .eyebrow,
 html[data-theme="dark"] .badge:not(.badge-high):not(.badge-medium):not(.badge-low):not(.badge-done) {
   color: #bfdbfe;

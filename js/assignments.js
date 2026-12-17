@@ -65,6 +65,47 @@
     return '';
   }
 
+  function getFilters() {
+    return {
+      query: (els.filterSearch ? els.filterSearch.value : '').trim().toLowerCase(),
+      status: els.filterStatus ? els.filterStatus.value : 'all',
+      priority: els.filterPriority ? els.filterPriority.value : 'all'
+    };
+  }
+
+  function matchesFilters(item, filters) {
+    var status = item.status === 'completed' ? 'completed' : 'pending';
+    if (filters.status !== 'all' && status !== filters.status) {
+      return false;
+    }
+    if (filters.priority !== 'all' && (item.priority || 'medium') !== filters.priority) {
+      return false;
+    }
+    if (filters.query) {
+      var haystack = [item.title, item.course].join(' ').toLowerCase();
+      if (haystack.indexOf(filters.query) === -1) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function filtersActive(filters) {
+    return !!filters.query || filters.status !== 'all' || filters.priority !== 'all';
+  }
+
+  function resetFilters() {
+    if (els.filterSearch) {
+      els.filterSearch.value = '';
+    }
+    if (els.filterStatus) {
+      els.filterStatus.value = 'all';
+    }
+    if (els.filterPriority) {
+      els.filterPriority.value = 'all';
+    }
+  }
+
   function renderList() {
     if (!els.list) {
       return;
@@ -87,6 +128,23 @@
       els.progressBar.style.width = progressPercent.toFixed(1) + '%';
     }
 
+    var filters = getFilters();
+    var filtering = filtersActive(filters);
+    var visible = assignments.filter(function (item) {
+      return matchesFilters(item, filters);
+    });
+
+    if (els.filterSummary) {
+      if (filtering) {
+        els.filterSummary.hidden = false;
+        els.filterSummary.textContent =
+          'Showing ' + visible.length + ' of ' + totalCount + ' assignment' + (totalCount === 1 ? '' : 's') + '.';
+      } else {
+        els.filterSummary.hidden = true;
+        els.filterSummary.textContent = '';
+      }
+    }
+
     if (!totalCount) {
       els.list.innerHTML =
         '<div class="empty-state">' +
@@ -96,7 +154,16 @@
       return;
     }
 
-    var sorted = assignments.slice().sort(function (a, b) {
+    if (!visible.length) {
+      els.list.innerHTML =
+        '<div class="empty-state">' +
+        '<strong>No assignments match your filters</strong><br>' +
+        'Try a different search term or clear the filters to see everything.' +
+        '</div>';
+      return;
+    }
+
+    var sorted = visible.slice().sort(function (a, b) {
       var aDone = a.status === 'completed' ? 1 : 0;
       var bDone = b.status === 'completed' ? 1 : 0;
       if (aDone !== bDone) {
@@ -196,6 +263,7 @@
     if (els.priority) {
       els.priority.value = 'medium';
     }
+    resetFilters();
 
     renderList();
     refreshDashboard();
@@ -275,6 +343,11 @@
     els.count = document.getElementById('assignment-count');
     els.progressBar = document.getElementById('assignment-progress-bar');
     els.progressLabel = document.getElementById('assignment-progress-label');
+    els.filterSearch = document.getElementById('assignment-filter-search');
+    els.filterStatus = document.getElementById('assignment-filter-status');
+    els.filterPriority = document.getElementById('assignment-filter-priority');
+    els.filterSummary = document.getElementById('assignment-filter-summary');
+    els.filterClear = document.getElementById('assignment-filter-clear');
 
     if (els.form) {
       els.form.addEventListener('submit', handleSubmit);
@@ -285,6 +358,22 @@
 
     if (els.list) {
       els.list.addEventListener('click', handleListClick);
+    }
+
+    if (els.filterSearch) {
+      els.filterSearch.addEventListener('input', renderList);
+    }
+    if (els.filterStatus) {
+      els.filterStatus.addEventListener('change', renderList);
+    }
+    if (els.filterPriority) {
+      els.filterPriority.addEventListener('change', renderList);
+    }
+    if (els.filterClear) {
+      els.filterClear.addEventListener('click', function () {
+        resetFilters();
+        renderList();
+      });
     }
   }
 
