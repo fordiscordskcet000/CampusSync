@@ -74,6 +74,15 @@
               <span>Timetable</span>
             </button>
           </li>
+          <li>
+            <button class="nav-link" type="button" data-view="notes">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path>
+                <path d="M15 3v4h4M8 12h8M8 16h5"></path>
+              </svg>
+              <span>Notes</span>
+            </button>
+          </li>
         </ul>
       </nav>
 
@@ -368,6 +377,49 @@
             </section>
           </div>
         </section>
+
+        <section id="view-notes" class="view" data-view="notes" aria-labelledby="notes-title" hidden>
+          <header class="page-header">
+            <div>
+              <p class="eyebrow">Notebook</p>
+              <h1 id="notes-title">Notes</h1>
+              <p class="page-subtitle">Keep lecture notes, formulas and revision reminders close at hand.</p>
+            </div>
+          </header>
+
+          <div class="module-grid">
+            <section class="card panel" aria-labelledby="note-form-title">
+              <h2 id="note-form-title">New note</h2>
+              <form id="note-form" class="form" novalidate>
+                <div class="form-field">
+                  <label for="note-title">Title</label>
+                  <input id="note-title" name="title" type="text" placeholder="e.g. Deadlock recovery" maxlength="80" required>
+                </div>
+                <div class="form-field">
+                  <label for="note-course">Course (optional)</label>
+                  <input id="note-course" name="course" type="text" placeholder="e.g. Operating Systems" maxlength="50">
+                </div>
+                <div class="form-field">
+                  <label for="note-body">Note</label>
+                  <textarea id="note-body" name="body" placeholder="Write your note here…" maxlength="4000" required></textarea>
+                </div>
+                <p class="form-error" id="note-error" role="alert" hidden></p>
+                <div class="form-actions">
+                  <button class="btn btn-primary" type="submit">Save note</button>
+                  <button class="btn btn-secondary" type="reset">Clear</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="card panel" aria-labelledby="notes-list-title">
+              <div class="panel-header">
+                <h2 id="notes-list-title">Your notebook</h2>
+                <span class="count-chip" id="notes-count">0 notes</span>
+              </div>
+              <div id="notes-list"></div>
+            </section>
+          </div>
+        </section>
       </main>
     </div>
   </div>
@@ -384,5 +436,6 @@
   <script src="js/assignments.js"></script>
   <script src="js/attendance.js"></script>
   <script src="js/timetable.js"></script>
+  <script src="js/notes.js"></script>
 </body>
 </html>
