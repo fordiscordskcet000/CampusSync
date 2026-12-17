@@ -313,7 +313,7 @@
       notesEl.textContent = String(notes.length);
     }
     if (notesSub) {
-      notesSub.textContent = notes.length === 1 ? 'In your notebook' : 'In your notebook';
+      notesSub.textContent = notes.length ? 'In your notebook' : 'Capture your first note';
     }
 
     renderUpcoming(assignments);

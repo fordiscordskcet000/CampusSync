@@ -224,8 +224,47 @@
     return true;
   }
 
+  function applyProfile() {
+    var profile = {};
+    if (CampusSync.Storage && typeof CampusSync.Storage.get === 'function') {
+      profile = CampusSync.Storage.get('profile', {}) || {};
+    }
+
+    var name = profile.name || 'Asha Menon';
+    var program = profile.program || 'B.Tech CSE';
+    var semester = profile.semester || 'Semester 5';
+    var initials = name
+      .trim()
+      .split(/\s+/)
+      .map(function (part) {
+        return part.charAt(0);
+      })
+      .slice(0, 2)
+      .join('')
+      .toUpperCase();
+
+    var nameEl = document.getElementById('profile-name');
+    var metaEl = document.getElementById('profile-meta');
+    var avatarEl = document.querySelector('#sidebar .avatar');
+
+    if (nameEl) {
+      nameEl.textContent = name;
+    }
+    if (metaEl) {
+      metaEl.textContent = program + ' · ' + semester;
+    }
+    if (avatarEl) {
+      avatarEl.textContent = initials || 'CS';
+    }
+  }
+
   function init() {
     cacheElements();
+
+    if (CampusSync.Storage && typeof CampusSync.Storage.seedIfEmpty === 'function') {
+      CampusSync.Storage.seedIfEmpty();
+    }
+    applyProfile();
 
     if (els.topbarDate) {
       els.topbarDate.textContent = formatDate(todayISO(), { weekday: 'long', day: 'numeric', month: 'long' });
@@ -282,6 +321,7 @@
 
   CampusSync.navigate = navigate;
   CampusSync.setSidebarOpen = setSidebarOpen;
+  CampusSync.applyProfile = applyProfile;
 
   document.addEventListener('DOMContentLoaded', init);
 })();
