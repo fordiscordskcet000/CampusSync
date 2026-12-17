@@ -5,7 +5,7 @@ timetables, notes and reminders together in a single, calm interface. It is buil
 entirely with HTML5, CSS3 and vanilla JavaScript, and stores all data locally in the
 browser using `localStorage` — no account, server or build step is required.
 
-## Looking for the Original Demo?
+## Looking for the Original Demo? HINT : FIND THE YOUTUBE LINK
 
 The original demonstration recording was removed during
 a recent documentation cleanup.
