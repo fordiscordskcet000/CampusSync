@@ -15,6 +15,118 @@
     CampusSync.modules[id] = module || {};
   };
 
+  /* ------------------------------------------------------------------------
+     Shared helpers
+     ------------------------------------------------------------------------ */
+
+  function escapeHTML(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function uid(prefix) {
+    return (prefix || 'id') + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+  }
+
+  function pad2(num) {
+    return num < 10 ? '0' + num : String(num);
+  }
+
+  function todayISO() {
+    var now = new Date();
+    return now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+  }
+
+  function parseISODate(iso) {
+    if (!iso || typeof iso !== 'string') {
+      return null;
+    }
+    var parts = iso.split('-');
+    if (parts.length !== 3) {
+      return null;
+    }
+    var date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    return isNaN(date.getTime()) ? null : date;
+  }
+
+  function formatDate(iso, options) {
+    var date = parseISODate(iso);
+    if (!date) {
+      return '—';
+    }
+    try {
+      return date.toLocaleDateString('en-GB', options || { day: 'numeric', month: 'short', year: 'numeric' });
+    } catch (err) {
+      return iso;
+    }
+  }
+
+  function formatTime(time) {
+    if (!time || typeof time !== 'string') {
+      return '—';
+    }
+    var parts = time.split(':');
+    if (parts.length < 2) {
+      return time;
+    }
+    var hours = Number(parts[0]);
+    var minutes = parts[1];
+    if (isNaN(hours)) {
+      return time;
+    }
+    var suffix = hours >= 12 ? 'PM' : 'AM';
+    var display = hours % 12 === 0 ? 12 : hours % 12;
+    return display + ':' + minutes + ' ' + suffix;
+  }
+
+  function startOfDay(date) {
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  }
+
+  function daysUntil(iso) {
+    var date = parseISODate(iso);
+    if (!date) {
+      return null;
+    }
+    return Math.round((startOfDay(date) - startOfDay(new Date())) / 86400000);
+  }
+
+  function dayName(date) {
+    var names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    return names[(date || new Date()).getDay()];
+  }
+
+  function showToast(message, type) {
+    var container = document.getElementById('toast-container');
+    if (!container) {
+      return;
+    }
+    var toast = document.createElement('div');
+    toast.className = 'toast' + (type ? ' toast-' + type : '');
+    toast.textContent = message;
+    container.appendChild(toast);
+    window.setTimeout(function () {
+      if (toast.parentNode) {
+        toast.parentNode.removeChild(toast);
+      }
+    }, 3200);
+  }
+
+  CampusSync.escapeHTML = escapeHTML;
+  CampusSync.uid = uid;
+  CampusSync.todayISO = todayISO;
+  CampusSync.parseISODate = parseISODate;
+  CampusSync.formatDate = formatDate;
+  CampusSync.formatTime = formatTime;
+  CampusSync.daysUntil = daysUntil;
+  CampusSync.dayName = dayName;
+  CampusSync.showToast = showToast;
+
+  /* ------------------------------------------------------------------------
+     Navigation
+     ------------------------------------------------------------------------ */
+
   function cacheElements() {
     els.sidebar = document.getElementById('sidebar');
     els.overlay = document.getElementById('sidebar-overlay');
@@ -23,6 +135,7 @@
     els.navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link[data-view]'));
     els.views = Array.prototype.slice.call(document.querySelectorAll('.view[data-view]'));
     els.pageTitle = document.getElementById('page-title');
+    els.topbarDate = document.getElementById('topbar-date');
   }
 
   function setSidebarOpen(open) {
@@ -114,6 +227,10 @@
   function init() {
     cacheElements();
 
+    if (els.topbarDate) {
+      els.topbarDate.textContent = formatDate(todayISO(), { weekday: 'long', day: 'numeric', month: 'long' });
+    }
+
     els.navLinks.forEach(function (link) {
       link.addEventListener('click', function () {
         navigate(link.dataset.view);
@@ -137,6 +254,13 @@
         setSidebarOpen(false);
       });
     }
+
+    document.addEventListener('click', function (event) {
+      var trigger = event.target.closest ? event.target.closest('[data-goto]') : null;
+      if (trigger) {
+        navigate(trigger.dataset.goto);
+      }
+    });
 
     Object.keys(CampusSync.modules).forEach(function (id) {
       var mod = CampusSync.modules[id];
