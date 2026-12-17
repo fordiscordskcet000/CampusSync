@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/darkmode.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <div id="app" class="app-shell">
     <aside id="sidebar" class="sidebar" aria-label="Sidebar">
       <div class="sidebar-header">
@@ -129,7 +130,7 @@
             <circle cx="11" cy="11" r="7"></circle>
             <path d="M20 20l-3.5-3.5"></path>
           </svg>
-          <input id="global-search-input" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" placeholder="Search assignments, notes, classes…" autocomplete="off">
+          <input id="global-search-input" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="search-results" aria-keyshortcuts="/ Control+K" title="Search CampusSync (/ or Ctrl+K)" placeholder="Search assignments, notes, classes…" autocomplete="off">
           <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
         </div>
         <button id="theme-toggle" class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme">
@@ -144,7 +145,7 @@
         <span id="topbar-date" class="topbar-date"></span>
       </header>
 
-      <main id="main-content" class="main-content">
+      <main id="main-content" class="main-content" tabindex="-1">
         <section id="view-dashboard" class="view active" data-view="dashboard" aria-labelledby="dashboard-title">
           <header class="page-header">
             <div>

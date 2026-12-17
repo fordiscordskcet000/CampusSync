@@ -433,6 +433,34 @@ svg {
   display: none;
 }
 
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: 0 0 10px 10px;
+  background: var(--blue-700);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: 0;
+  color: #ffffff;
+}
+
+.sidebar :focus-visible {
+  outline-color: #ffffff;
+}
+
+.main-content:focus {
+  outline: none;
+}
+
 .theme-toggle svg {
   width: 18px;
   height: 18px;
@@ -1653,7 +1681,8 @@ textarea {
 }
 
 .search-result:hover,
-.search-result:focus-visible {
+.search-result:focus-visible,
+.search-result.is-active {
   background: var(--blue-50);
 }
 

@@ -114,6 +114,21 @@ Inside **Assignments**, the filter bar above the list narrows the visible cards:
 - Choose **Clear filters** to show everything again. Adding a new assignment
   also clears the filters so the new item is visible immediately.
 
+## Keyboard shortcuts
+
+CampusSync can be used without a mouse:
+
+- Press **/** (when not typing in a field) or **Ctrl+K** (Cmd+K on macOS) to
+  focus the global search box.
+- Use **Arrow Down** and **Arrow Up** to move through search results, **Enter**
+  to open the highlighted result and **Escape** to close the results panel.
+- Press **Escape** to close the mobile navigation sidebar; focus returns to the
+  menu button.
+- Press **Tab** at the top of the page to reach the **Skip to main content**
+  link, which jumps past the sidebar.
+- After choosing a module in the sidebar, focus moves to the page heading so
+  screen readers announce the new view.
+
 ## Notifications
 
 **Notifications** lets you decide which reminders you want to see and how far

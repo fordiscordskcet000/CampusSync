@@ -270,13 +270,46 @@
     return results.slice(0, 8);
   }
 
+  var searchActiveIndex = -1;
+
+  function getSearchButtons() {
+    if (!els.searchResults) {
+      return [];
+    }
+    return Array.prototype.slice.call(els.searchResults.querySelectorAll('.search-result'));
+  }
+
+  function setSearchActive(index) {
+    var buttons = getSearchButtons();
+    searchActiveIndex = index;
+
+    buttons.forEach(function (button, i) {
+      var isActive = i === index;
+      button.classList.toggle('is-active', isActive);
+      button.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      if (isActive && button.scrollIntoView) {
+        button.scrollIntoView({ block: 'nearest' });
+      }
+    });
+
+    if (els.searchInput) {
+      if (index >= 0 && buttons[index]) {
+        els.searchInput.setAttribute('aria-activedescendant', buttons[index].id);
+      } else {
+        els.searchInput.removeAttribute('aria-activedescendant');
+      }
+    }
+  }
+
   function hideSearchResults() {
     if (els.searchResults) {
       els.searchResults.hidden = true;
       els.searchResults.innerHTML = '';
     }
+    searchActiveIndex = -1;
     if (els.searchInput) {
       els.searchInput.setAttribute('aria-expanded', 'false');
+      els.searchInput.removeAttribute('aria-activedescendant');
     }
   }
 
@@ -292,15 +325,16 @@
     }
 
     var results = collectSearchResults(query);
+    searchActiveIndex = -1;
 
     if (!results.length) {
       els.searchResults.innerHTML =
         '<div class="search-empty">No matches for “' + escapeHTML(query) + '”.</div>';
     } else {
       els.searchResults.innerHTML = results
-        .map(function (result) {
+        .map(function (result, index) {
           return (
-            '<button type="button" class="search-result" role="option" data-view="' + escapeHTML(result.view) + '" data-id="' + escapeHTML(result.id) + '">' +
+            '<button type="button" class="search-result" id="search-option-' + index + '" role="option" aria-selected="false" data-view="' + escapeHTML(result.view) + '" data-id="' + escapeHTML(result.id) + '">' +
             '<span class="search-result-type">' + escapeHTML(result.label) + '</span>' +
             '<span class="search-result-title">' + escapeHTML(result.title) + '</span>' +
             '<span class="search-result-meta">' + escapeHTML(result.meta) + '</span>' +
@@ -312,6 +346,7 @@
 
     els.searchResults.hidden = false;
     els.searchInput.setAttribute('aria-expanded', 'true');
+    els.searchInput.removeAttribute('aria-activedescendant');
   }
 
   function openSearchResult(view, id) {
@@ -427,6 +462,20 @@
 
     if (options.focus !== false) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      var heading = target.querySelector('h1');
+      if (heading) {
+        heading.setAttribute('tabindex', '-1');
+        try {
+          heading.focus({ preventScroll: true });
+        } catch (err) {
+          heading.focus();
+        }
+      } else {
+        var main = document.getElementById('main-content');
+        if (main) {
+          main.focus();
+        }
+      }
     }
 
     return true;
@@ -532,11 +581,24 @@
         }
       });
       els.searchInput.addEventListener('keydown', function (event) {
-        if (event.key === 'Enter') {
-          var first = els.searchResults ? els.searchResults.querySelector('.search-result') : null;
-          if (first) {
+        var buttons = getSearchButtons();
+        if (event.key === 'ArrowDown') {
+          if (!buttons.length) {
+            return;
+          }
+          event.preventDefault();
+          setSearchActive(searchActiveIndex < buttons.length - 1 ? searchActiveIndex + 1 : 0);
+        } else if (event.key === 'ArrowUp') {
+          if (!buttons.length) {
+            return;
+          }
+          event.preventDefault();
+          setSearchActive(searchActiveIndex > 0 ? searchActiveIndex - 1 : buttons.length - 1);
+        } else if (event.key === 'Enter') {
+          var chosen = searchActiveIndex >= 0 && buttons[searchActiveIndex] ? buttons[searchActiveIndex] : buttons[0];
+          if (chosen) {
             event.preventDefault();
-            openSearchResult(first.dataset.view, first.dataset.id);
+            openSearchResult(chosen.dataset.view, chosen.dataset.id);
           }
         } else if (event.key === 'Escape') {
           hideSearchResults();
@@ -568,19 +630,34 @@
 
     if (els.menuToggle) {
       els.menuToggle.addEventListener('click', function () {
-        setSidebarOpen(!els.sidebar.classList.contains('open'));
+        var willOpen = !els.sidebar.classList.contains('open');
+        setSidebarOpen(willOpen);
+        if (
+          willOpen &&
+          els.sidebarClose &&
+          window.matchMedia &&
+          window.matchMedia('(max-width: 960px)').matches
+        ) {
+          els.sidebarClose.focus();
+        }
       });
     }
 
     if (els.sidebarClose) {
       els.sidebarClose.addEventListener('click', function () {
         setSidebarOpen(false);
+        if (els.menuToggle) {
+          els.menuToggle.focus();
+        }
       });
     }
 
     if (els.overlay) {
       els.overlay.addEventListener('click', function () {
         setSidebarOpen(false);
+        if (els.menuToggle) {
+          els.menuToggle.focus();
+        }
       });
     }
 
@@ -588,6 +665,28 @@
       var trigger = event.target.closest ? event.target.closest('[data-goto]') : null;
       if (trigger) {
         navigate(trigger.dataset.goto);
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && els.sidebar && els.sidebar.classList.contains('open')) {
+        setSidebarOpen(false);
+        if (els.menuToggle) {
+          els.menuToggle.focus();
+        }
+        return;
+      }
+
+      var target = event.target;
+      var tag = target && target.tagName ? target.tagName.toLowerCase() : '';
+      var typing = tag === 'input' || tag === 'textarea' || tag === 'select' || !!(target && target.isContentEditable);
+
+      if ((event.key === '/' && !typing) || ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k')) {
+        if (els.searchInput) {
+          event.preventDefault();
+          els.searchInput.focus();
+          els.searchInput.select();
+        }
       }
     });
 
