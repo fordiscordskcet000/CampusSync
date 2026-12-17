@@ -71,12 +71,23 @@
     }
 
     var assignments = getAll();
+    var totalCount = assignments.length;
+    var completedCount = assignments.filter(function (item) {
+      return item.status === 'completed';
+    }).length;
+    var progressPercent = totalCount ? (completedCount / totalCount) * 100 : 0;
 
     if (els.count) {
-      els.count.textContent = assignments.length + ' total';
+      els.count.textContent = totalCount + ' total';
+    }
+    if (els.progressLabel) {
+      els.progressLabel.textContent = completedCount + ' of ' + totalCount + ' completed';
+    }
+    if (els.progressBar) {
+      els.progressBar.style.width = progressPercent.toFixed(1) + '%';
     }
 
-    if (!assignments.length) {
+    if (!totalCount) {
       els.list.innerHTML =
         '<div class="empty-state">' +
         '<strong>Nothing on your list yet</strong><br>' +
@@ -86,6 +97,11 @@
     }
 
     var sorted = assignments.slice().sort(function (a, b) {
+      var aDone = a.status === 'completed' ? 1 : 0;
+      var bDone = b.status === 'completed' ? 1 : 0;
+      if (aDone !== bDone) {
+        return aDone - bDone;
+      }
       return String(a.dueDate || '9999-12-31').localeCompare(String(b.dueDate || '9999-12-31'));
     });
 
@@ -93,20 +109,26 @@
       '<ul class="item-list">' +
       sorted
         .map(function (item) {
+          var isDone = item.status === 'completed';
+          var safeTitle = CampusSync.escapeHTML(item.title);
           return (
-            '<li class="item-card" data-id="' + CampusSync.escapeHTML(item.id) + '">' +
+            '<li class="item-card' + (isDone ? ' is-completed' : '') + '" data-id="' + CampusSync.escapeHTML(item.id) + '">' +
             '<div class="item-main">' +
-            '<span class="item-title">' + CampusSync.escapeHTML(item.title) + '</span>' +
+            '<span class="item-title">' + safeTitle + '</span>' +
             '<div class="item-meta">' +
             '<span class="badge badge-course">' + CampusSync.escapeHTML(item.course || 'General') + '</span>' +
             '<span class="' + dueClass(item.dueDate) + '">' + CampusSync.escapeHTML(dueLabel(item.dueDate)) + '</span>' +
             '<span class="badge badge-' + CampusSync.escapeHTML(item.priority || 'medium') + '">' +
             CampusSync.escapeHTML(item.priority || 'medium') + ' priority' +
             '</span>' +
+            (isDone ? '<span class="badge badge-done">Completed</span>' : '') +
             '</div>' +
             '</div>' +
             '<div class="item-actions">' +
-            '<button class="btn btn-icon btn-delete-assignment" type="button" data-id="' + CampusSync.escapeHTML(item.id) + '" data-title="' + CampusSync.escapeHTML(item.title) + '" aria-label="Delete ' + CampusSync.escapeHTML(item.title) + '" title="Delete">' +
+            '<button class="btn-toggle-assignment" type="button" data-id="' + CampusSync.escapeHTML(item.id) + '" aria-pressed="' + (isDone ? 'true' : 'false') + '" aria-label="' + (isDone ? 'Mark ' : 'Complete ') + safeTitle + '" title="' + (isDone ? 'Mark as pending' : 'Mark as completed') + '">' +
+            '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>' +
+            '</button>' +
+            '<button class="btn btn-icon btn-delete-assignment" type="button" data-id="' + CampusSync.escapeHTML(item.id) + '" data-title="' + safeTitle + '" aria-label="Delete ' + safeTitle + '" title="Delete">' +
             '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
             '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"></path>' +
             '</svg>' +
@@ -159,7 +181,8 @@
       dueDate: dueDate,
       priority: priority,
       status: 'pending',
-      createdAt: new Date().toISOString()
+      createdAt: new Date().toISOString(),
+      completedAt: null
     });
 
     if (!saveAll(assignments)) {
@@ -180,6 +203,38 @@
   }
 
   function handleListClick(event) {
+    var toggle = event.target.closest ? event.target.closest('.btn-toggle-assignment') : null;
+    if (toggle) {
+      var assignments = getAll();
+      var target = null;
+      assignments.forEach(function (item) {
+        if (item.id === toggle.dataset.id) {
+          target = item;
+        }
+      });
+      if (!target) {
+        return;
+      }
+
+      var wasCompleted = target.status === 'completed';
+      target.status = wasCompleted ? 'pending' : 'completed';
+      target.completedAt = wasCompleted ? null : new Date().toISOString();
+
+      if (!saveAll(assignments)) {
+        CampusSync.showToast('Unable to update the assignment. Storage is unavailable.', 'error');
+        renderList();
+        return;
+      }
+
+      renderList();
+      refreshDashboard();
+      CampusSync.showToast(
+        wasCompleted ? 'Assignment marked as pending.' : 'Assignment completed. Nice work!',
+        'success'
+      );
+      return;
+    }
+
     var button = event.target.closest ? event.target.closest('.btn-delete-assignment') : null;
     if (!button) {
       return;
@@ -218,6 +273,8 @@
     els.error = document.getElementById('assignment-error');
     els.list = document.getElementById('assignment-list');
     els.count = document.getElementById('assignment-count');
+    els.progressBar = document.getElementById('assignment-progress-bar');
+    els.progressLabel = document.getElementById('assignment-progress-label');
 
     if (els.form) {
       els.form.addEventListener('submit', handleSubmit);

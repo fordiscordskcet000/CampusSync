@@ -1004,6 +1004,68 @@ textarea {
 }
 
 /* --------------------------------------------------------------------------
+   Assignment completion
+   -------------------------------------------------------------------------- */
+
+.completion-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 14px;
+  padding: 12px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.item-card.is-completed {
+  background: var(--surface-muted);
+}
+
+.item-card.is-completed .item-title {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.btn-toggle-assignment {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: transparent;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.btn-toggle-assignment:hover {
+  border-color: var(--blue-500);
+  color: var(--blue-500);
+}
+
+.btn-toggle-assignment:active {
+  transform: scale(0.92);
+}
+
+.btn-toggle-assignment[aria-pressed="true"] {
+  background: var(--blue-600);
+  border-color: var(--blue-600);
+  color: #ffffff;
+}
+
+.badge-done {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+/* --------------------------------------------------------------------------
    Attendance
    -------------------------------------------------------------------------- */
 
