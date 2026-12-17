@@ -195,3 +195,4 @@ network.
 | Percentage looks unexpected | Check the target percentage and the attended/conducted counts for that course. The Dashboard uses the combined totals of every course. |
 | The theme changed unexpectedly | The theme control in Settings and the top bar share one saved preference. Use **Reset sample data** to return to the light theme. |
 | Reminder settings did not apply | Choose **Save preferences** in the Notifications panel before leaving the page. |
+| A banner says local storage is unavailable | Your browser is blocking `localStorage` (for example private browsing or strict site settings). The app still works for the current session, but changes are lost when the tab closes. |
