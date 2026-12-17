@@ -6,8 +6,12 @@ a web server or any build tooling to run.
 ## Requirements
 
 - A modern browser with JavaScript enabled (Chrome, Edge, Firefox or Safari)
+- Browser storage (`localStorage`) enabled so workspace data persists between visits
 - Git (only if you want to clone the repository)
 - Optional: Python 3 or Node.js if you prefer to serve the files over HTTP
+
+No network connection is required once the project files are on disk; CampusSync
+runs entirely offline.
 
 ## Option 1 — Open the application directly
 
