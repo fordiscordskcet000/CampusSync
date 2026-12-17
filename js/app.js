@@ -530,7 +530,7 @@
     banner.className = 'alert-banner';
     banner.setAttribute('role', 'alert');
     banner.textContent =
-      'Local storage is unavailable in this browser. CampusSync cannot save changes until browser storage is enabled.';
+      'Local storage is unavailable in this browser. You can keep working, but changes will only be kept for this session and will be lost when you close the tab.';
     main.insertBefore(banner, main.firstChild);
   }
 
@@ -631,9 +631,34 @@
       reportUnexpectedError('unhandled promise rejection', event.reason);
     });
 
+    if (CampusSync.Storage && typeof CampusSync.Storage.migrate === 'function') {
+      CampusSync.Storage.migrate();
+    }
     if (CampusSync.Storage && typeof CampusSync.Storage.seedIfEmpty === 'function') {
       CampusSync.Storage.seedIfEmpty();
     }
+
+    if (CampusSync.Storage && typeof CampusSync.Storage.onChange === 'function') {
+      CampusSync.Storage.onChange(function () {
+        var views = [CampusSync.currentView, 'dashboard'];
+        var rendered = {};
+        views.forEach(function (viewId) {
+          if (!viewId || rendered[viewId]) {
+            return;
+          }
+          rendered[viewId] = true;
+          var mod = CampusSync.modules[viewId];
+          if (mod && typeof mod.render === 'function') {
+            try {
+              mod.render();
+            } catch (err) {
+              reportUnexpectedError('failed to refresh "' + viewId + '" after an external change', err);
+            }
+          }
+        });
+      });
+    }
+
     applyProfile();
     applyTheme(getPreferences().theme);
 
