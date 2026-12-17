@@ -96,6 +96,18 @@
       semester: 'Semester 5'
     },
 
+    preferences: {
+      theme: 'light'
+    },
+
+    notifications: {
+      assignmentReminders: true,
+      attendanceAlerts: true,
+      timetableReminders: true,
+      weeklyDigest: false,
+      leadTime: '60'
+    },
+
     assignments: [
       {
         id: 'asg-sample-1',
@@ -327,7 +339,7 @@
   };
 
   Storage.seedIfEmpty = function () {
-    var keys = ['profile', 'assignments', 'attendance', 'timetable', 'notes'];
+    var keys = ['profile', 'preferences', 'notifications', 'assignments', 'attendance', 'timetable', 'notes'];
     keys.forEach(function (key) {
       try {
         if (window.localStorage.getItem(Storage.key(key)) === null) {

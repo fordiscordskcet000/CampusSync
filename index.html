@@ -83,6 +83,26 @@
               <span>Notes</span>
             </button>
           </li>
+          <li>
+            <button class="nav-link" type="button" data-view="notifications">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                <path d="M10 21a2 2 0 0 0 4 0"></path>
+              </svg>
+              <span>Notifications</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-link" type="button" data-view="settings">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"></path>
+                <circle cx="16" cy="6" r="2"></circle>
+                <circle cx="10" cy="12" r="2"></circle>
+                <circle cx="18" cy="18" r="2"></circle>
+              </svg>
+              <span>Settings</span>
+            </button>
+          </li>
         </ul>
       </nav>
 
@@ -438,6 +458,171 @@
             </section>
           </div>
         </section>
+
+        <section id="view-notifications" class="view" data-view="notifications" aria-labelledby="notifications-title" hidden>
+          <header class="page-header">
+            <div>
+              <p class="eyebrow">Preferences</p>
+              <h1 id="notifications-title">Notifications</h1>
+              <p class="page-subtitle">Choose which reminders CampusSync surfaces and how far ahead you want to be notified.</p>
+            </div>
+          </header>
+
+          <div class="settings-layout">
+            <form id="notification-form" class="card panel form" novalidate>
+              <div class="panel-header">
+                <h2>Reminder preferences</h2>
+                <span class="count-chip" id="notification-summary">3 of 4 enabled</span>
+              </div>
+
+              <ul class="switch-list">
+                <li class="switch-row">
+                  <div class="switch-copy">
+                    <span class="switch-title">Assignment reminders</span>
+                    <span class="switch-desc">Nudge me about upcoming and overdue coursework.</span>
+                  </div>
+                  <label class="switch">
+                    <input id="notify-assignments" name="assignmentReminders" type="checkbox">
+                    <span class="switch-track" aria-hidden="true"></span>
+                    <span class="sr-only">Assignment reminders</span>
+                  </label>
+                </li>
+                <li class="switch-row">
+                  <div class="switch-copy">
+                    <span class="switch-title">Attendance alerts</span>
+                    <span class="switch-desc">Warn me when a course falls below the attendance target.</span>
+                  </div>
+                  <label class="switch">
+                    <input id="notify-attendance" name="attendanceAlerts" type="checkbox">
+                    <span class="switch-track" aria-hidden="true"></span>
+                    <span class="sr-only">Attendance alerts</span>
+                  </label>
+                </li>
+                <li class="switch-row">
+                  <div class="switch-copy">
+                    <span class="switch-title">Timetable reminders</span>
+                    <span class="switch-desc">Remind me before each scheduled class.</span>
+                  </div>
+                  <label class="switch">
+                    <input id="notify-timetable" name="timetableReminders" type="checkbox">
+                    <span class="switch-track" aria-hidden="true"></span>
+                    <span class="sr-only">Timetable reminders</span>
+                  </label>
+                </li>
+                <li class="switch-row">
+                  <div class="switch-copy">
+                    <span class="switch-title">Weekly digest</span>
+                    <span class="switch-desc">A Sunday summary of pending work and attendance.</span>
+                  </div>
+                  <label class="switch">
+                    <input id="notify-digest" name="weeklyDigest" type="checkbox">
+                    <span class="switch-track" aria-hidden="true"></span>
+                    <span class="sr-only">Weekly digest</span>
+                  </label>
+                </li>
+              </ul>
+
+              <div class="form-field">
+                <label for="notify-lead">Remind me before</label>
+                <select id="notify-lead" name="leadTime">
+                  <option value="15">15 minutes</option>
+                  <option value="30">30 minutes</option>
+                  <option value="60">1 hour</option>
+                  <option value="1440">1 day</option>
+                </select>
+                <p class="field-hint">This lead time applies to assignment and timetable reminders.</p>
+              </div>
+
+              <p class="form-error" id="notification-error" role="alert" hidden></p>
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Save preferences</button>
+                <button class="btn btn-secondary" type="button" id="notification-test">Send test reminder</button>
+              </div>
+            </form>
+
+            <aside class="card panel settings-note" aria-labelledby="notification-help-title">
+              <h2 id="notification-help-title">How reminders work</h2>
+              <p>Preferences are saved locally and used to decide which reminders appear while you work in CampusSync.</p>
+              <ul class="check-list">
+                <li>Assignment reminders highlight deadlines that fall within your lead time.</li>
+                <li>Attendance alerts flag courses below your chosen target.</li>
+                <li>Timetable reminders follow the schedule stored in your weekly timetable.</li>
+                <li>Turning a reminder off keeps the related data untouched.</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <section id="view-settings" class="view" data-view="settings" aria-labelledby="settings-title" hidden>
+          <header class="page-header">
+            <div>
+              <p class="eyebrow">Workspace</p>
+              <h1 id="settings-title">Settings</h1>
+              <p class="page-subtitle">Manage your student profile, appearance and stored workspace data.</p>
+            </div>
+          </header>
+
+          <div class="settings-stack">
+            <section class="card panel" aria-labelledby="profile-settings-title">
+              <h2 id="profile-settings-title">Student profile</h2>
+              <form id="profile-form" class="form" novalidate>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="profile-input-name">Full name</label>
+                    <input id="profile-input-name" name="name" type="text" maxlength="60" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="profile-input-email">Email</label>
+                    <input id="profile-input-email" name="email" type="email" maxlength="80" required>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="profile-input-program">Programme</label>
+                    <input id="profile-input-program" name="program" type="text" maxlength="50" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="profile-input-semester">Semester</label>
+                    <input id="profile-input-semester" name="semester" type="text" maxlength="30" required>
+                  </div>
+                </div>
+                <p class="form-error" id="profile-error" role="alert" hidden></p>
+                <div class="form-actions">
+                  <button class="btn btn-primary" type="submit">Save profile</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="card panel" aria-labelledby="appearance-title">
+              <h2 id="appearance-title">Appearance</h2>
+              <p class="field-hint">Choose how CampusSync looks on this device. The preference is saved in this browser.</p>
+              <div class="theme-options" role="radiogroup" aria-label="Theme">
+                <label class="theme-option">
+                  <input type="radio" name="theme-choice" value="light">
+                  <span class="theme-option-body">
+                    <strong>Light</strong>
+                    <span>Bright blue and white interface</span>
+                  </span>
+                </label>
+                <label class="theme-option">
+                  <input type="radio" name="theme-choice" value="dark">
+                  <span class="theme-option-body">
+                    <strong>Dark</strong>
+                    <span>Low-glare navy interface</span>
+                  </span>
+                </label>
+              </div>
+            </section>
+
+            <section class="card panel" aria-labelledby="data-title">
+              <h2 id="data-title">Data management</h2>
+              <p class="field-hint">CampusSync stores everything locally in this browser. Resetting restores the original sample workspace for Asha Menon.</p>
+              <div class="form-actions">
+                <button class="btn btn-secondary" type="button" id="reset-sample-data">Reset sample data</button>
+              </div>
+            </section>
+          </div>
+        </section>
       </main>
     </div>
   </div>
@@ -455,5 +640,6 @@
   <script src="js/attendance.js"></script>
   <script src="js/timetable.js"></script>
   <script src="js/notes.js"></script>
+  <script src="js/settings.js"></script>
 </body>
 </html>

@@ -43,7 +43,8 @@
 }
 
 @media (max-width: 860px) {
-  .dashboard-grid {
+  .dashboard-grid,
+  .settings-layout {
     grid-template-columns: minmax(0, 1fr);
   }
 }
