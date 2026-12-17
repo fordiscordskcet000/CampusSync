@@ -13,15 +13,16 @@ browser using `localStorage` — no account, server or build step is required.
 
 - **Dashboard** — a daily overview of pending work, upcoming deadlines, today's
   classes and attendance health.
-- **Assignments** — capture coursework with course, due date and priority, then
-  track what is still pending.
+- **Assignments** — capture coursework with course, due date and priority,
+  track completion progress and keep pending work at the top.
 - **Attendance calculator** — record attended and conducted classes per course,
   see your percentage and plan how many classes you can afford to miss.
 - **Weekly timetable** — organise your week by day, time slot, course and room.
 - **Notes** — keep lecture notes and revision points organised by course.
-- **Notification preferences** — choose which reminders matter and how far ahead
-  you want to be notified.
-- **Settings** — manage your student profile, appearance and stored data.
+- **Notification preferences** — choose which reminders matter, set a lead time
+  and send a test reminder to confirm your choices.
+- **Settings** — manage your student profile, appearance, theme and sample
+  workspace data.
 - **Search** — jump straight to assignments, notes, classes and courses from the
   top bar.
 - **Light and dark themes** — switch appearance at any time; the choice is saved.

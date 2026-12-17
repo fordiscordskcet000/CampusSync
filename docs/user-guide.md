@@ -10,8 +10,10 @@ each feature straight away.
    [installation.md](installation.md)).
 2. Use the sidebar on the left to move between modules. On smaller screens, tap
    the menu button in the top bar to open the sidebar.
-3. The first time the app loads, a sample set of assignments, attendance records,
-   timetable slots and notes is prepared for you.
+3. Switch between the light and dark interface at any time with the moon/sun
+   button in the top bar. Your choice is saved for next time.
+4. The first time the app loads, a sample set of assignments, attendance records,
+   timetable slots, notes and preferences is prepared for you.
 
 ## Dashboard
 
@@ -34,8 +36,14 @@ Use **Assignments** to capture coursework and deadlines.
 
 - Enter a **title**, **course**, **due date** and **priority** (high, medium or
   low), then choose **Add assignment**.
-- Assignments are listed in due-date order. Each card shows the course, priority
-  and a friendly due-date label such as "Due tomorrow" or "Overdue by 2 days".
+- Assignments are listed with pending work first, sorted by due date. Each card
+  shows the course, priority and a friendly due-date label such as
+  "Due tomorrow" or "Overdue by 2 days".
+- Use the circular check button on the right of a card to mark an assignment as
+  **completed** (or return it to pending). Completed items are struck through
+  and move below pending work.
+- The **Completion progress** bar above the list shows how many assignments are
+  finished out of the total.
 - Select **Delete** (the bin icon) on a card and confirm to remove it.
 
 Validation messages appear inline beneath the form if a required field is
@@ -56,6 +64,9 @@ overall.
     need to attend to recover.
 - Use **Mark present** or **Mark absent** to record a class quickly, or
   **Remove** to delete a course.
+
+Courses below the target are highlighted in red so they stand out on the
+Dashboard and in the course breakdown.
 
 ## Timetable
 
@@ -80,13 +91,41 @@ Use **Timetable** to map out your week from Monday to Saturday.
 
 ## Notifications
 
-Notification preferences are not available in this build. They will be added in
-an upcoming update.
+**Notifications** lets you decide which reminders you want to see and how far
+ahead they should appear.
 
-## Settings and About
+- Toggle **Assignment reminders**, **Attendance alerts**, **Timetable
+  reminders** and the **Weekly digest** on or off.
+- Choose a **Remind me before** lead time: 15 minutes, 30 minutes, 1 hour or
+  1 day.
+- Choose **Save preferences** to store your choices. The badge in the panel
+  header shows how many reminder types are enabled.
+- Choose **Send test reminder** to preview the current configuration as a toast
+  notification.
 
-Profile settings, appearance options and the About panel are planned for an
-upcoming update.
+Turning a reminder off does not delete any assignments, attendance records or
+timetable slots.
+
+## Settings
+
+**Settings** brings your profile, appearance and local data together.
+
+### Student profile
+
+Update your **full name**, **email**, **programme** and **semester**, then choose
+**Save profile**. The sidebar profile card and the Dashboard greeting update
+immediately. The email field must look like a valid address.
+
+### Appearance
+
+Pick **Light** or **Dark** under Appearance. This is the same preference as the
+moon/sun button in the top bar, so both controls always stay in sync.
+
+### Data management
+
+Choose **Reset sample data** to clear the current workspace and restore the
+original sample records for Asha Menon, including the default profile,
+preferences and light theme. You will be asked to confirm first.
 
 ## How data is stored
 
@@ -107,15 +146,5 @@ network.
 | A record disappeared | Records are stored per browser and per address. Make sure you opened the app from the same URL and browser profile. |
 | The sidebar is hidden | On narrow screens, use the menu button in the top bar to reveal it. |
 | Percentage looks unexpected | Check the target percentage and the attended/conducted counts for that course. The Dashboard uses the combined totals of every course. |
-
-### Legacy Build Reference
-
-Build version: 0.7.3
-Build codename: MIDNIGHT
-Build status: Experimental
-Demonstration recording: YOUR_YOUTUBE_LINK
-Developer credits: 00:24
-
-The experimental synchronization component was retained
-for internal evaluation. Outstanding synchronization
-references were recorded separately by the developer.
+| The theme changed unexpectedly | The theme control in Settings and the top bar share one saved preference. Use **Reset sample data** to return to the light theme. |
+| Reminder settings did not apply | Choose **Save preferences** in the Notifications panel before leaving the page. |
