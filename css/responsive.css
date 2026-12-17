@@ -6,11 +6,15 @@
 /* Tablet and smaller desktops: collapse the sidebar into an off-canvas drawer */
 @media (max-width: 960px) {
   .sidebar {
+    width: min(var(--sidebar-width), 86vw);
     transform: translateX(-100%);
+    transition: transform var(--transition), visibility var(--transition);
+    visibility: hidden;
   }
 
   .sidebar.open {
     transform: translateX(0);
+    visibility: visible;
     box-shadow: var(--shadow-lg);
   }
 
@@ -32,6 +36,14 @@
 
   .main-content {
     padding: 24px 20px 44px;
+  }
+
+  .module-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mobile-hint {
+    display: block;
   }
 }
 
@@ -106,6 +118,49 @@
 
   .dashboard-grid {
     gap: 12px;
+  }
+
+  .form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .theme-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .theme-option-body {
+    padding: 12px;
+  }
+
+  .summary-strip {
+    gap: 12px;
+  }
+
+  .attendance-target input {
+    width: 100%;
+  }
+
+  .item-card,
+  .note-head {
+    flex-wrap: wrap;
+  }
+
+  .item-actions,
+  .note-actions {
+    margin-left: auto;
+  }
+
+  .filter-bar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .search-results {
+    position: fixed;
+    top: 64px;
+    right: 14px;
+    left: 14px;
+    width: auto;
+    transform: none;
   }
 
   .main-content {

@@ -1216,6 +1216,13 @@ textarea {
    Timetable
    -------------------------------------------------------------------------- */
 
+.mobile-hint {
+  display: none;
+  margin: 0 0 10px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
 .timetable-scroll {
   overflow-x: auto;
   margin: 0 -4px;
