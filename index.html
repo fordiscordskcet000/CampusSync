@@ -56,6 +56,15 @@
               <span>Assignments</span>
             </button>
           </li>
+          <li>
+            <button class="nav-link" type="button" data-view="attendance">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M8.5 12.5l2.4 2.4 4.6-5"></path>
+              </svg>
+              <span>Attendance</span>
+            </button>
+          </li>
         </ul>
       </nav>
 
@@ -230,6 +239,64 @@
             </section>
           </div>
         </section>
+
+        <section id="view-attendance" class="view" data-view="attendance" aria-labelledby="attendance-title" hidden>
+          <header class="page-header">
+            <div>
+              <p class="eyebrow">Academics</p>
+              <h1 id="attendance-title">Attendance</h1>
+              <p class="page-subtitle">Track attendance per course and see how many classes you can safely miss.</p>
+            </div>
+          </header>
+
+          <div class="card panel summary-strip" aria-label="Attendance summary">
+            <div>
+              <p class="stat-label">Overall attendance</p>
+              <div class="stat-value" id="attendance-overall">—</div>
+              <p class="stat-sub" id="attendance-overall-sub">No classes recorded yet</p>
+            </div>
+            <div class="attendance-target">
+              <label for="attendance-target">Minimum target (%)</label>
+              <input id="attendance-target" type="number" min="1" max="100" step="1" value="75" inputmode="numeric">
+            </div>
+          </div>
+
+          <div class="module-grid">
+            <section class="card panel" aria-labelledby="attendance-form-title">
+              <h2 id="attendance-form-title">Add course</h2>
+              <form id="attendance-form" class="form" novalidate>
+                <div class="form-field">
+                  <label for="attendance-course">Course</label>
+                  <input id="attendance-course" name="course" type="text" placeholder="e.g. Database Systems" maxlength="60" required>
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="attendance-attended">Classes attended</label>
+                    <input id="attendance-attended" name="attended" type="number" min="0" step="1" value="0" inputmode="numeric" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="attendance-total">Classes conducted</label>
+                    <input id="attendance-total" name="total" type="number" min="1" step="1" value="0" inputmode="numeric" required>
+                  </div>
+                </div>
+                <p class="field-hint">Attended classes cannot exceed classes conducted.</p>
+                <p class="form-error" id="attendance-error" role="alert" hidden></p>
+                <div class="form-actions">
+                  <button class="btn btn-primary" type="submit">Add course</button>
+                  <button class="btn btn-secondary" type="reset">Clear</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="card panel" aria-labelledby="attendance-list-title">
+              <div class="panel-header">
+                <h2 id="attendance-list-title">Course breakdown</h2>
+                <span class="count-chip" id="attendance-count">0 courses</span>
+              </div>
+              <div id="attendance-list"></div>
+            </section>
+          </div>
+        </section>
       </main>
     </div>
   </div>
@@ -244,5 +311,6 @@
   <script src="js/storage.js"></script>
   <script src="js/dashboard.js"></script>
   <script src="js/assignments.js"></script>
+  <script src="js/attendance.js"></script>
 </body>
 </html>
