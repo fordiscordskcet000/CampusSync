@@ -35,9 +35,34 @@
     }
   }
 
-  function dayOrder(day) {
-    var index = DAYS.indexOf(day);
-    return index === -1 ? DAYS.length : index;
+  function timeToMinutes(value) {
+    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(String(value || ''))) {
+      return null;
+    }
+    var parts = String(value).split(':');
+    return Number(parts[0]) * 60 + Number(parts[1]);
+  }
+
+  function findConflict(entries, day, start, end, ignoreId) {
+    var startMin = timeToMinutes(start);
+    var endMin = timeToMinutes(end);
+    var conflict = null;
+
+    entries.forEach(function (entry) {
+      if (conflict || entry.day !== day || entry.id === ignoreId) {
+        return;
+      }
+      var otherStart = timeToMinutes(entry.start);
+      var otherEnd = timeToMinutes(entry.end);
+      if (otherStart === null || otherEnd === null) {
+        return;
+      }
+      if (startMin < otherEnd && endMin > otherStart) {
+        conflict = entry;
+      }
+    });
+
+    return conflict;
   }
 
   function renderGrid() {
@@ -128,9 +153,36 @@
       return;
     }
 
-    showError('');
+    var startMin = timeToMinutes(start);
+    var endMin = timeToMinutes(end);
+    if (startMin === null || endMin === null) {
+      showError('Please enter valid start and end times in 24-hour format (HH:MM).');
+      return;
+    }
+    if (endMin <= startMin) {
+      showError('The end time must be later than the start time.');
+      if (els.end) {
+        els.end.focus();
+      }
+      return;
+    }
 
     var entries = getAll();
+    var conflict = findConflict(entries, day, start, end, null);
+    if (conflict) {
+      showError(
+        day + ' already has "' + conflict.course + '" from ' +
+        CampusSync.formatTime(conflict.start) + ' to ' + CampusSync.formatTime(conflict.end) +
+        '. Choose a different time slot.'
+      );
+      if (els.start) {
+        els.start.focus();
+      }
+      return;
+    }
+
+    showError('');
+
     entries.push({
       id: CampusSync.uid('tt'),
       day: day,
@@ -200,6 +252,9 @@
     if (els.form) {
       els.form.addEventListener('submit', handleSubmit);
       els.form.addEventListener('reset', function () {
+        showError('');
+      });
+      els.form.addEventListener('input', function () {
         showError('');
       });
     }
