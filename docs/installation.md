@@ -91,6 +91,22 @@ handles missing fields gracefully and keeps existing records intact.
 | Reset button does not restore samples | Clear site data for the page in your browser settings, then reload. |
 | Fonts look different across machines | CampusSync uses a system font stack, so typography adapts to the fonts installed on the device. |
 
+## Build information
+
+CampusSync is distributed as a static build. There is no compilation,
+transpilation or bundling step: the files in the repository are the files that
+run in the browser.
+
+- `index.html` loads `css/style.css`, `css/responsive.css` and
+  `css/darkmode.css`, followed by the scripts in `js/`.
+- `js/app.js` bootstraps the interface; each module registers itself through
+  `CampusSync.registerModule`.
+- `js/storage.js` prepares the sample workspace on first launch when no
+  `campussync:` keys exist.
+
+To create a deployable copy, simply upload the repository contents (excluding
+`.git/`) to any static host.
+
 ## Uninstalling
 
 Delete the project folder and clear the site's stored data from your browser
